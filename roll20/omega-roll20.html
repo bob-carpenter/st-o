@@ -1,8 +1,6 @@
 <div class="sheet-omega">
 
-<div class="sheet-header">
-  <h1>STAR TREK: OMEGA</h1>
-</div>
+<div class="sheet-header"><h1>STAR TREK: OMEGA</h1></div>
 
 <div class="sheet-row">
   <label>Name <input type="text" name="attr_character_name" /></label>
@@ -18,58 +16,116 @@
 
 <hr />
 
-<h2>ROLL</h2>
+<h2>ROLL SETTINGS <span class="sheet-hint">set once &#183; every action button uses these</span></h2>
 
-<div class="sheet-row sheet-rollbar">
-  <button type="roll" name="roll_general" class="sheet-bigbutton"
-    value="&{template:default} {{name=?{What are you doing?|Action}}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1|8,{8d6}kh1}]]}}">
-    ROLL ACTION
-  </button>
+<div class="sheet-settings">
+  <div class="sheet-setting">
+    <div class="sheet-setlabel">Position</div>
+    <div class="sheet-pills">
+      <label><input type="radio" name="attr_position" value="Gather Info" /><span>Gather Info</span></label>
+      <label><input type="radio" name="attr_position" value="Controlled" /><span>Controlled</span></label>
+      <label><input type="radio" name="attr_position" value="Risky" checked="checked" /><span>Risky</span></label>
+      <label><input type="radio" name="attr_position" value="Desperate" /><span>Desperate</span></label>
+    </div>
+  </div>
 
-  <button type="roll" name="roll_resist" class="sheet-bigbutton"
-    value="&{template:default} {{name=RESIST}} {{Attribute=?{Attribute|Insight|Prowess|Resolve}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1} ]]}} {{Stress cost=6 minus your result}}">
-    RESIST
-  </button>
+  <div class="sheet-setting">
+    <div class="sheet-setlabel">Effect</div>
+    <div class="sheet-pills">
+      <label><input type="radio" name="attr_effect" value="Limited" /><span>Limited</span></label>
+      <label><input type="radio" name="attr_effect" value="Standard" checked="checked" /><span>Standard</span></label>
+      <label><input type="radio" name="attr_effect" value="Great" /><span>Great</span></label>
+    </div>
+  </div>
 
-  <button type="roll" name="roll_fortune" class="sheet-bigbutton"
-    value="&{template:default} {{name=FORTUNE}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1} ]]}}">
-    FORTUNE
-  </button>
+  <div class="sheet-setting sheet-bonusbox">
+    <div class="sheet-setlabel">Bonus dice</div>
+    <input type="number" name="attr_bonus" value="0" min="-3" max="6" class="sheet-bonus" />
+    <div class="sheet-hint">push &#183; assist &#183; setup &#183; gear</div>
+  </div>
 </div>
-
-<p class="sheet-hint">6 = success &nbsp;|&nbsp; 4-5 = partial &nbsp;|&nbsp; 1-3 = failure &nbsp;|&nbsp; two 6s = crit (hover the result to see all dice)</p>
 
 <hr />
 
-<h2>ACTIONS</h2>
+<h2>ACTIONS <span class="sheet-hint">one click &#183; pool = rating + bonus dice</span></h2>
 
 <div class="sheet-actions">
-
-  <div class="sheet-attrblock">
-    <div class="sheet-attrname">INSIGHT <span class="sheet-attrval"><input type="number" name="attr_insight" value="0" readonly /></span></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_scan" value="&{template:default} {{name=SCAN}} {{Rating=[[@{scan}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">SCAN</button><input type="number" name="attr_scan" value="0" min="0" max="4" class="sheet-dots" /></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_analyze" value="&{template:default} {{name=ANALYZE}} {{Rating=[[@{analyze}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">ANALYZE</button><input type="number" name="attr_analyze" value="0" min="0" max="4" class="sheet-dots" /></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_rig" value="&{template:default} {{name=RIG}} {{Rating=[[@{rig}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">RIG</button><input type="number" name="attr_rig" value="0" min="0" max="4" class="sheet-dots" /></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_track" value="&{template:default} {{name=TRACK}} {{Rating=[[@{track}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">TRACK</button><input type="number" name="attr_track" value="0" min="0" max="4" class="sheet-dots" /></div>
-  </div>
-
-  <div class="sheet-attrblock">
-    <div class="sheet-attrname">PROWESS <span class="sheet-attrval"><input type="number" name="attr_prowess" value="0" readonly /></span></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_pilot" value="&{template:default} {{name=PILOT}} {{Rating=[[@{pilot}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">PILOT</button><input type="number" name="attr_pilot" value="0" min="0" max="4" class="sheet-dots" /></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_slip" value="&{template:default} {{name=SLIP}} {{Rating=[[@{slip}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">SLIP</button><input type="number" name="attr_slip" value="0" min="0" max="4" class="sheet-dots" /></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_fight" value="&{template:default} {{name=FIGHT}} {{Rating=[[@{fight}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">FIGHT</button><input type="number" name="attr_fight" value="0" min="0" max="4" class="sheet-dots" /></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_breach" value="&{template:default} {{name=BREACH}} {{Rating=[[@{breach}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">BREACH</button><input type="number" name="attr_breach" value="0" min="0" max="4" class="sheet-dots" /></div>
-  </div>
-
-  <div class="sheet-attrblock">
-    <div class="sheet-attrname">RESOLVE <span class="sheet-attrval"><input type="number" name="attr_resolve" value="0" readonly /></span></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_tune" value="&{template:default} {{name=TUNE}} {{Rating=[[@{tune}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">TUNE</button><input type="number" name="attr_tune" value="0" min="0" max="4" class="sheet-dots" /></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_lead" value="&{template:default} {{name=LEAD}} {{Rating=[[@{lead}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">LEAD</button><input type="number" name="attr_lead" value="0" min="0" max="4" class="sheet-dots" /></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_connect" value="&{template:default} {{name=CONNECT}} {{Rating=[[@{connect}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">CONNECT</button><input type="number" name="attr_connect" value="0" min="0" max="4" class="sheet-dots" /></div>
-    <div class="sheet-actionrow"><button type="roll" name="roll_convince" value="&{template:default} {{name=CONVINCE}} {{Rating=[[@{convince}]]}} {{Position=?{Position|Controlled|Risky|Desperate}}} {{Effect=?{Effect|Limited|Standard|Great}}} {{Result=[[ ?{Dice pool|0 dice - roll 2 keep LOWEST,{2d6}kl1|1,{1d6}kh1|2,{2d6}kh1|3,{3d6}kh1|4,{4d6}kh1|5,{5d6}kh1|6,{6d6}kh1|7,{7d6}kh1} ]]}}">CONVINCE</button><input type="number" name="attr_convince" value="0" min="0" max="4" class="sheet-dots" /></div>
-  </div>
-
+      <div class="sheet-attrblock">
+        <div class="sheet-attrname">INSIGHT
+          <span class="sheet-attrval"><input type="number" name="attr_insight" value="0" readonly /></span>
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_scan" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=SCAN}} {{pool=@{scan_disp}}} {{zero=[[@{scan_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{scan_n}d6@{scan_keep}]]}}">SCAN</button>
+          <input type="number" name="attr_scan" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_analyze" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=ANALYZE}} {{pool=@{analyze_disp}}} {{zero=[[@{analyze_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{analyze_n}d6@{analyze_keep}]]}}">ANALYZE</button>
+          <input type="number" name="attr_analyze" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_rig" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=RIG}} {{pool=@{rig_disp}}} {{zero=[[@{rig_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{rig_n}d6@{rig_keep}]]}}">RIG</button>
+          <input type="number" name="attr_rig" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_track" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=TRACK}} {{pool=@{track_disp}}} {{zero=[[@{track_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{track_n}d6@{track_keep}]]}}">TRACK</button>
+          <input type="number" name="attr_track" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+      </div>
+      <div class="sheet-attrblock">
+        <div class="sheet-attrname">PROWESS
+          <span class="sheet-attrval"><input type="number" name="attr_prowess" value="0" readonly /></span>
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_pilot" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=PILOT}} {{pool=@{pilot_disp}}} {{zero=[[@{pilot_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{pilot_n}d6@{pilot_keep}]]}}">PILOT</button>
+          <input type="number" name="attr_pilot" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_slip" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=SLIP}} {{pool=@{slip_disp}}} {{zero=[[@{slip_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{slip_n}d6@{slip_keep}]]}}">SLIP</button>
+          <input type="number" name="attr_slip" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_fight" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=FIGHT}} {{pool=@{fight_disp}}} {{zero=[[@{fight_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{fight_n}d6@{fight_keep}]]}}">FIGHT</button>
+          <input type="number" name="attr_fight" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_breach" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=BREACH}} {{pool=@{breach_disp}}} {{zero=[[@{breach_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{breach_n}d6@{breach_keep}]]}}">BREACH</button>
+          <input type="number" name="attr_breach" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+      </div>
+      <div class="sheet-attrblock">
+        <div class="sheet-attrname">RESOLVE
+          <span class="sheet-attrval"><input type="number" name="attr_resolve" value="0" readonly /></span>
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_tune" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=TUNE}} {{pool=@{tune_disp}}} {{zero=[[@{tune_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{tune_n}d6@{tune_keep}]]}}">TUNE</button>
+          <input type="number" name="attr_tune" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_lead" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=LEAD}} {{pool=@{lead_disp}}} {{zero=[[@{lead_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{lead_n}d6@{lead_keep}]]}}">LEAD</button>
+          <input type="number" name="attr_lead" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_connect" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=CONNECT}} {{pool=@{connect_disp}}} {{zero=[[@{connect_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{connect_n}d6@{connect_keep}]]}}">CONNECT</button>
+          <input type="number" name="attr_connect" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+        <div class="sheet-actionrow">
+          <button type="roll" name="roll_convince" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=CONVINCE}} {{pool=@{convince_disp}}} {{zero=[[@{convince_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{convince_n}d6@{convince_keep}]]}}">CONVINCE</button>
+          <input type="number" name="attr_convince" value="0" min="0" max="4" class="sheet-dots" />
+        </div>
+      </div>
 </div>
+
+<div class="sheet-row sheet-rollbar">
+  <button type="roll" name="roll_resist_insight" class="sheet-rbtn" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=RESIST &amp;mdash; INSIGHT}} {{pool=@{insightr_disp}}} {{zero=[[@{insightr_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{insightr_n}d6@{insightr_keep}]]}} {{note=Stress cost = 6 minus the result}}">RESIST: INSIGHT</button>
+  <button type="roll" name="roll_resist_prowess" class="sheet-rbtn" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=RESIST &amp;mdash; PROWESS}} {{pool=@{prowessr_disp}}} {{zero=[[@{prowessr_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{prowessr_n}d6@{prowessr_keep}]]}} {{note=Stress cost = 6 minus the result}}">RESIST: PROWESS</button>
+  <button type="roll" name="roll_resist_resolve" class="sheet-rbtn" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=RESIST &amp;mdash; RESOLVE}} {{pool=@{resolver_disp}}} {{zero=[[@{resolver_zero}]]}} {{position=@{position}}} {{effect=@{effect}}} {{result=[[@{resolver_n}d6@{resolver_keep}]]}} {{note=Stress cost = 6 minus the result}}">RESIST: RESOLVE</button>
+</div>
+
+<div class="sheet-row sheet-rollbar">
+  <button type="roll" name="roll_fortune" class="sheet-rbtn" value="&amp;{template:omega} {{charname=@{character_name}}} {{name=FORTUNE}} {{result=[[?{Dice pool|0 &amp;#40;roll 2 keep lowest&amp;#41;,2d6kl1|1,1d6kh1|2,2d6kh1|3,3d6kh1|4,4d6kh1|5,5d6kh1|6,6d6kh1|7,7d6kh1|8,8d6kh1}]]}}">FORTUNE</button>
+</div>
+
+<p class="sheet-hint">6 = success &#183; 4-5 = partial &#183; 1-3 = failure &#183; <b>two or more 6s = critical</b> (hover the result to see every die)</p>
 
 <hr />
 
@@ -100,7 +156,7 @@
 
 <hr />
 
-<h2>SHIP <span class="sheet-hint">(leave blank on officer sheets)</span></h2>
+<h2>SHIP <span class="sheet-hint">leave blank on officer sheets</span></h2>
 
 <div class="sheet-row">
   <label>Ship <input type="text" name="attr_shipname" /></label>
@@ -116,23 +172,121 @@
 
 <label>Shuttle / ship notes <textarea name="attr_shipnotes" rows="4"></textarea></label>
 
+<div class="sheet-hiddenattrs">
+  <input type="hidden" name="attr_scan_n" value="2" />
+  <input type="hidden" name="attr_scan_keep" value="kl1" />
+  <input type="hidden" name="attr_scan_zero" value="1" />
+  <input type="hidden" name="attr_scan_disp" value="0" />
+  <input type="hidden" name="attr_analyze_n" value="2" />
+  <input type="hidden" name="attr_analyze_keep" value="kl1" />
+  <input type="hidden" name="attr_analyze_zero" value="1" />
+  <input type="hidden" name="attr_analyze_disp" value="0" />
+  <input type="hidden" name="attr_rig_n" value="2" />
+  <input type="hidden" name="attr_rig_keep" value="kl1" />
+  <input type="hidden" name="attr_rig_zero" value="1" />
+  <input type="hidden" name="attr_rig_disp" value="0" />
+  <input type="hidden" name="attr_track_n" value="2" />
+  <input type="hidden" name="attr_track_keep" value="kl1" />
+  <input type="hidden" name="attr_track_zero" value="1" />
+  <input type="hidden" name="attr_track_disp" value="0" />
+  <input type="hidden" name="attr_pilot_n" value="2" />
+  <input type="hidden" name="attr_pilot_keep" value="kl1" />
+  <input type="hidden" name="attr_pilot_zero" value="1" />
+  <input type="hidden" name="attr_pilot_disp" value="0" />
+  <input type="hidden" name="attr_slip_n" value="2" />
+  <input type="hidden" name="attr_slip_keep" value="kl1" />
+  <input type="hidden" name="attr_slip_zero" value="1" />
+  <input type="hidden" name="attr_slip_disp" value="0" />
+  <input type="hidden" name="attr_fight_n" value="2" />
+  <input type="hidden" name="attr_fight_keep" value="kl1" />
+  <input type="hidden" name="attr_fight_zero" value="1" />
+  <input type="hidden" name="attr_fight_disp" value="0" />
+  <input type="hidden" name="attr_breach_n" value="2" />
+  <input type="hidden" name="attr_breach_keep" value="kl1" />
+  <input type="hidden" name="attr_breach_zero" value="1" />
+  <input type="hidden" name="attr_breach_disp" value="0" />
+  <input type="hidden" name="attr_tune_n" value="2" />
+  <input type="hidden" name="attr_tune_keep" value="kl1" />
+  <input type="hidden" name="attr_tune_zero" value="1" />
+  <input type="hidden" name="attr_tune_disp" value="0" />
+  <input type="hidden" name="attr_lead_n" value="2" />
+  <input type="hidden" name="attr_lead_keep" value="kl1" />
+  <input type="hidden" name="attr_lead_zero" value="1" />
+  <input type="hidden" name="attr_lead_disp" value="0" />
+  <input type="hidden" name="attr_connect_n" value="2" />
+  <input type="hidden" name="attr_connect_keep" value="kl1" />
+  <input type="hidden" name="attr_connect_zero" value="1" />
+  <input type="hidden" name="attr_connect_disp" value="0" />
+  <input type="hidden" name="attr_convince_n" value="2" />
+  <input type="hidden" name="attr_convince_keep" value="kl1" />
+  <input type="hidden" name="attr_convince_zero" value="1" />
+  <input type="hidden" name="attr_convince_disp" value="0" />
+  <input type="hidden" name="attr_insightr_n" value="2" />
+  <input type="hidden" name="attr_insightr_keep" value="kl1" />
+  <input type="hidden" name="attr_insightr_zero" value="1" />
+  <input type="hidden" name="attr_insightr_disp" value="0" />
+  <input type="hidden" name="attr_prowessr_n" value="2" />
+  <input type="hidden" name="attr_prowessr_keep" value="kl1" />
+  <input type="hidden" name="attr_prowessr_zero" value="1" />
+  <input type="hidden" name="attr_prowessr_disp" value="0" />
+  <input type="hidden" name="attr_resolver_n" value="2" />
+  <input type="hidden" name="attr_resolver_keep" value="kl1" />
+  <input type="hidden" name="attr_resolver_zero" value="1" />
+  <input type="hidden" name="attr_resolver_disp" value="0" />
 </div>
 
+</div>
+
+<rolltemplate class="sheet-rolltemplate-omega">
+  <div class="sheet-ocard">
+    <div class="sheet-ohead">{{name}}</div>
+    {{#charname}}<div class="sheet-owho">{{charname}}</div>{{/charname}}
+    <div class="sheet-obody">
+      <div class="sheet-ores">{{result}}</div>
+      <div class="sheet-oout">{{#rollBetween() result 6 6}}SUCCESS{{/rollBetween() result 6 6}}{{#rollBetween() result 4 5}}PARTIAL SUCCESS{{/rollBetween() result 4 5}}{{#rollBetween() result 1 3}}FAILURE{{/rollBetween() result 1 3}}</div>
+    </div>
+    <div class="sheet-ometa">
+      {{#pool}}<span><b>{{pool}}</b> dice</span>{{/pool}}
+      {{#position}}<span>{{position}}</span>{{/position}}
+      {{#effect}}<span>{{effect}}</span>{{/effect}}
+    </div>
+    {{#rollTotal() zero 1}}<div class="sheet-onote">Zero dice: rolled 2, kept the lowest</div>{{/rollTotal() zero 1}}
+    {{#note}}<div class="sheet-onote">{{note}}</div>{{/note}}
+  </div>
+</rolltemplate>
+
 <script type="text/worker">
-const GROUPS = {
+const ACTIONS = {
   insight: ["scan","analyze","rig","track"],
   prowess: ["pilot","slip","fight","breach"],
   resolve: ["tune","lead","connect","convince"]
 };
+const ALL = [].concat(ACTIONS.insight, ACTIONS.prowess, ACTIONS.resolve);
 
-Object.keys(GROUPS).forEach(function(attr){
-  const actions = GROUPS[attr];
-  on(actions.map(a => "change:" + a).join(" ") + " sheet:opened", function(){
-    getAttrs(actions, function(v){
+function pack(prefix, pool, out) {
+  out[prefix + "_disp"] = Math.max(0, pool);
+  out[prefix + "_zero"] = pool <= 0 ? 1 : 0;
+  out[prefix + "_n"]    = pool <= 0 ? 2 : pool;
+  out[prefix + "_keep"] = pool <= 0 ? "kl1" : "kh1";
+}
+
+function recalc() {
+  getAttrs(ALL.concat(["bonus"]), function(v) {
+    const bonus = parseInt(v.bonus) || 0;
+    const out = {};
+    Object.keys(ACTIONS).forEach(function(attr) {
       let rating = 0;
-      actions.forEach(function(a){ if (parseInt(v[a] || 0, 10) > 0) rating++; });
-      setAttrs({ [attr]: rating });
+      ACTIONS[attr].forEach(function(a) {
+        const dots = parseInt(v[a]) || 0;
+        if (dots > 0) rating++;
+        pack(a, dots + bonus, out);
+      });
+      out[attr] = rating;
+      pack(attr + "r", rating + bonus, out);
     });
+    setAttrs(out, {silent: true});
   });
-});
+}
+
+on(ALL.map(function(a) { return "change:" + a; }).join(" ") + " change:bonus sheet:opened", recalc);
 </script>
